@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\ZonasController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -132,3 +133,4 @@ return $productos;
 //Route::get ('/producto',[ProductoController::class,'index']);
 
 Route::get ('/producto',[ProductoController::class,'Index']);
+Route::get ('zona',[ZonasController::class,'Index']);
