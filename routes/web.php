@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\ProductoController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -126,3 +128,7 @@ $productos= DB::table('categoria')
 ->get();
 return $productos;
 });
+
+//Route::get ('/producto',[ProductoController::class,'index']);
+
+Route::get ('/producto',[ProductoController::class,'Index']);
