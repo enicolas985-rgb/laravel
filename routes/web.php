@@ -46,17 +46,16 @@ route :: get('/app',function(){
     return config('app.timezone');
 });
 
-route:: view('/producto','almacen.producto');
-/*Pasar parametros
-1 parametro
-route::get('/producto1',function(){
-    return view('Almacen.producto1',['nombre'=> 'impresora Lexmark MS610']);
+// Vista de demostración (la ruta pública de productos la define Route::resource más abajo)
+Route::view('/demo-producto', 'Almacen.producto');
+
+/* Pasar parámetros a una vista (demostración) */
+Route::get('/demo-producto1', function () {
+    return view('Almacen.producto1', [
+        'nombre' => 'impresora Lexmark MS610',
+        'marca' => 'Lexmark',
+    ]);
 });
-//2 parametros
-route::get('/producto1',function(){
-    return view('Almacen.producto1',['nombre'=> 'impresora Lexmark MS610', 'marca' => 'Lexmark']);
-});
-*/
 route::get('condicional/{nota}',function($nota){
     return view('estructuras.condicional',compact('nota'));
 });
@@ -130,7 +129,11 @@ $productos= DB::table('categoria')
 return $productos;
 });
 
-//Route::get ('/producto',[ProductoController::class,'index']);
+Route::resource('zona',ZonasController::class);
 
-Route::get ('/producto',[ProductoController::class,'Index']);
-Route::get ('zona',[ZonasController::class,'Index']);
+Route:: get ('respuesta',function(){
+    return response ("esto es una respuesta",200);
+});
+
+Route::resource('producto', ProductoController::class);
+
